@@ -353,14 +353,50 @@ footer {
 }
 /* Responsive */
 @media (max-width: 992px) {
-    .hero-content { flex-direction: column-reverse; text-align: center; }
-    .hero-text p { margin: 0 auto 30px; }
-    .hero-btns { justify-content: center; }
-    .nav-links { display: none; /* Bisa ditambahkan hamburger menu nanti */ }
+    .hero-content {
+        flex-direction: column; /* Mengubah susunan: Gambar di atas, Teks di bawah */
+        text-align: center;
+        gap: 30px;
+    }
+    .hero-text p {
+        margin: 0 auto 30px;
+    }
+    .hero-btns, .social-links {
+        justify-content: center; /* Mengetengahkan tombol dan ikon sosmed */
+    }
 }
+
 @media (max-width: 768px) {
-    section { padding: 80px 5%; }
+    /* Perbaikan Navbar agar menu tetap muncul dan rapi di HP */
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        gap: 10px;
+    }
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+    .nav-btn {
+        display: none; /* Menyembunyikan tombol contact di nav agar tidak sempit */
+    }
+
+    /* Penyesuaian Ukuran Hero & Spasi agar proporsional */
+    section { padding: 60px 5%; }
+    .hero-section { padding-top: 150px; min-height: auto; padding-bottom: 80px; } /* Memberi ruang agar tidak tertutup navbar */
+    
     .hero-text h2 { font-size: 2.2rem; }
-    .hero-image img { width: 250px; height: 250px; }
-    .contact-container { padding: 30px; }
+    .hero-text h3 { font-size: 1.15rem; }
+    .hero-text p { font-size: 0.95rem; line-height: 1.6; }
+    
+    /* Memperkecil gambar agar muat dan cantik di HP */
+    .hero-image img { width: 220px; height: 220px; }
+    .glow-effect { width: 220px; height: 220px; }
+    
+    .contact-container { padding: 30px 20px; }
 }
